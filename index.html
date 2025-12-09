@@ -1,45 +1,40 @@
-<!DOCTYPE html>
+<!-- index.html -->
+<!doctype html>
 <html>
-<head>
-    <title>Online Registration Form</title>
-    <link rel="stylesheet" href="style.css">
-
-    <!-- jQuery CDN -->
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-    <script src="script.js"></script>
-</head>
-
+<head><meta charset="utf-8"><title>Form + client PDF</title></head>
 <body>
-    <div class="container">
-        <h2>Online Application / Registration Form</h2>
+  <form id="regForm">
+    <input name="fullname" id="fullname" placeholder="Full name" required><br>
+    <input name="email" id="email" placeholder="Email" required><br>
+    <textarea name="address" id="address" placeholder="Address"></textarea><br>
+    <button type="submit">Submit & Download PDF</button>
+  </form>
 
-        <form id="regForm" method="POST" action="submit.php">
+  <!-- jsPDF CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+  // client-side PDF generation
+  (function(){
+    const { jsPDF } = window.jspdf;
+    document.getElementById('regForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('fullname').value;
+      const email = document.getElementById('email').value;
+      const address = document.getElementById('address').value;
 
-            <label>Full Name:</label>
-            <input type="text" name="fullname" id="fullname" required>
+      const doc = new jsPDF();
+      doc.setFontSize(14);
+      doc.text('Application Details', 20, 20);
+      doc.setFontSize(11);
+      doc.text('Name: ' + name, 20, 40);
+      doc.text('Email: ' + email, 20, 50);
+      doc.text('Address: ' + address, 20, 60);
 
-            <label>Email:</label>
-            <input type="email" name="email" id="email" required>
-
-            <label>Phone:</label>
-            <input type="text" name="phone" id="phone" required>
-
-            <label>Gender:</label>
-            <select name="gender" id="gender">
-                <option value="">Select</option>
-                <option value="Male">Male</option>
-                <option value="Female">Female</option>
-            </select>
-
-            <label>Course Applied For:</label>
-            <input type="text" name="course" id="course" required>
-
-            <label>Address:</label>
-            <textarea name="address" id="address" required></textarea>
-
-            <button type="submit" id="submitBtn">Submit Application</button>
-        </form>
-    </div>
+      // Download PDF
+      doc.save(name.replace(/\s+/g,'_') + '_application.pdf');
+    });
+  })();
+  </script>
 </body>
 </html>
+s
